@@ -1,0 +1,99 @@
+//
+// devInterpCubic
+//
+//		this routine peforms a cubic interpolation on a vector of data. The spacing of the
+//		input data is assumed to be one
+//
+//	Modifications
+//		25-sep-2014   JM initial version
+
+// some helper functions
+
+__device__ inline static int access(int M, int y) {
+  if (y<0) y=0; else if (y>=M) y=M-1;
+  return y;
+}
+
+__device__ inline static void indices_cubic(int &f10_i,int &f11_i,int &f12_i,int &f13_i,const int y, const int &M) {
+ 
+	f10_i = access(M, y-1);
+	f11_i = access(M, y  );
+	f12_i = access(M, y+1);
+	f13_i = access(M, y+2);
+}
+
+__global__ void devInterpCubic(double *p0,const double *pF, int m,double *pY,int nSamples, int firstElem, int lastElem) {
+
+	const int iSample = blockIdx.x;
+	const int iElem = threadIdx.x;
+
+	if ((iSample < nSamples) && (iElem >= firstElem) && (iElem <= lastElem)) {
+
+		const int idx = iElem*nSamples+iSample;
+
+		const double &y = pY[idx];
+		const double y_floor = floor(y);
+
+		const double dy = y-y_floor;
+		const double dyy = dy*dy;
+		const double dyyy = dyy*dy;
+
+		const double wy0 = 0.5 * (    - dy + 2.0*dyy -       dyyy);
+		const double wy1 = 0.5 * (2.0      - 5.0*dyy + 3.0 * dyyy);
+		const double wy2 = 0.5 * (      dy + 4.0*dyy - 3.0 * dyyy);
+		const double wy3 = 0.5 * (         -     dyy +       dyyy);
+
+		int f10_i,f11_i,f12_i,f13_i;
+		indices_cubic(f10_i,f11_i,f12_i,f13_i,int(y_floor-1),m);
+		
+		// adjust the indices for the row that handled
+
+		f10_i += iElem*m;
+		f11_i += iElem*m;
+		f12_i += iElem*m;
+		f13_i += iElem*m;
+
+		// and calculate the interpolated value
+
+		p0[idx] = wy0 * pF[f10_i] + wy1 * pF[f11_i] + wy2 * pF[f12_i] + wy3 * pF[f13_i];
+	}
+}
+
+
+
+
+/*
+
+	const int indx = blockIdx.x;
+	const 
+	if (indx < numElem) {
+	
+		// create derivates
+ 
+		const double &y = pY[indx];
+		const double y_floor = floor(y);
+
+		const double dy = y-y_floor;
+		const double dyy = dy*dy;
+		const double dyyy = dyy*dy;
+
+		const double wy0 = 0.5 * (    - dy + 2.0*dyy -       dyyy);
+		const double wy1 = 0.5 * (2.0      - 5.0*dyy + 3.0 * dyyy);
+		const double wy2 = 0.5 * (      dy + 4.0*dyy - 3.0 * dyyy);
+		const double wy3 = 0.5 * (         -     dyy +       dyyy);
+
+		// find the belonging indices
+
+		int f10_i,f11_i,f12_i,f13_i;
+		indices_cubic(f10_i,f11_i,f12_i,f13_i,int(y_floor-1),m);
+
+		// and calculate
+
+		p0[indx] = wy0 * pF[f10_i] + wy1 * pF[f11_i] + wy2 * pF[f12_i] + wy3 * pF[f13_i];
+
+	}
+}
+
+*/
+
+

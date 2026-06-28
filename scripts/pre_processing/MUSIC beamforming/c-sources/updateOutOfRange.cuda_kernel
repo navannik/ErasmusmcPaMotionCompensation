@@ -1,0 +1,39 @@
+//
+// updataOutOfRange
+//
+// updates the OutOfRange values, it's stored in element 0 vector
+//
+//	Modifications
+//      01-okt-2014		JM		initial version
+//      02-okt-2014     JM      faster algorithm
+
+__global__ void devUpdateOutOfRange(double *outOfRange, int nSamples,int firstElem,int lastElem) {
+
+  // use shared memory, it's faster
+
+  extern __shared__ double sdata[];
+
+  int iElem = threadIdx.x;
+  int iSample = blockIdx.x;
+
+  int nElements = lastElem-firstElem+1;
+  int idx = iSample + (iElem + firstElem) * nSamples;
+
+  // copy only the necessary data (between firstElem and lastElem) to shared memory
+
+  double curValue = 0.0;
+  if (iElem < nElements) curValue = outOfRange[idx];
+  sdata[iElem] = curValue;
+  __syncthreads();
+
+  // and now update the data for each element
+
+  for (int offset = (blockDim.x/2) ; offset > 0 ; offset >>= 1) {
+    if (iElem < offset) sdata[iElem] = sdata[iElem] || sdata[iElem+offset];
+    __syncthreads();
+  }
+	
+  // and copy result
+
+  if (iElem == 0) outOfRange[iSample] = sdata[0];
+}
