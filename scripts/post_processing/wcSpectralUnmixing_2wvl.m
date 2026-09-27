@@ -17,9 +17,9 @@ path2 = '27thMay2024_Rat_MultiDynamic100kHz_4wvl_preChallange#4';
 path3 = '27thMay2024_ChickenHaert_MultyWvl_Dynamic100kHz#1';
 path4 = '27thMay2024_ChickenHeart_Spectrum';
 
-fpath_ = path4;
+fpath_ = path2;
 subfolder_name = 'data_ref_filt_disp';
-subfolder_name = 'data_ref_similarity'; % for spectrum
+%subfolder_name = 'data_ref_similarity'; % for spectrum
 
 %fpath = fullfile(getPathData(), 'working folder', fpath_, 'data_ref_similarity');
 fpath = fullfile(getPathData(), 'working folder', fpath_, subfolder_name);
@@ -31,7 +31,7 @@ load(fullfile(fpath, "IMGDATA.mat"));
 load(fullfile(fpath, "IMGINFO.mat"));
 load(fullfile(fpath, "GRID0.mat"));
 
-load(fullfile(fpath, "ROI0.mat"));
+load(fullfile(fpath,"dispfiles", "ROI0.mat"));
 
 
 PADATA_680 = PADATA(:, :, 1);
@@ -90,6 +90,11 @@ ROI = double(ROI{1});
 CHbO2 = CHbO2.*ROI;
 CHb = CHb.*ROI;
 SO2 = SO2.*ROI;
+
+% tmp code
+imagesc(SO2);
+figure();
+imagesc(PADATA_950);
 
 % Save the data
 if exist(fpath_save, 'dir')

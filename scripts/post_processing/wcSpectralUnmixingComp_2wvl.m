@@ -17,7 +17,7 @@ path2 = '27thMay2024_Rat_MultiDynamic100kHz_4wvl_preChallange#4';
 path3 = '27thMay2024_ChickenHaert_MultyWvl_Dynamic100kHz#1';
 path4 = '27thMay2024_ChickenHeart_Spectrum';
 
-fpath_ = path3;
+fpath_ = path1;
 
 fpath = fullfile(getPathData(), 'working folder', fpath_, 'data_ref_filt_disp');
 fpath_save = fullfile(getPathData(), 'working folder', fpath_, 'data_res_comp');
@@ -143,6 +143,9 @@ ROI = double(ROI{1});
 CHbO2 = CHbO2.*ROI;
 CHb = CHb.*ROI;
 SO2 = SO2.*ROI;
+
+% tmp code
+imagesc(CHb);
 
 % Save the data
 save(fullfile(fpath_save, "CHb.mat"), "CHb");

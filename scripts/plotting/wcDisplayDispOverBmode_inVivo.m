@@ -8,10 +8,15 @@ path2 = '27thMay2024_Rat_MultiDynamic100kHz_4wvl_preChallange#4';
 %path3 = '27thMay2024_ChickenHaert_MultyWvl_Dynamic100kHz#1';
 
 
-fpath_ = path2;
+fpath_ = path1;
 subfolder = 'data_ref_filt_disp';
 
-img_xlim = [100, 900];
+
+if strcmp(fpath_, path2)
+    img_xlim = [100, 810];
+else
+    img_xlim = [100, 900];
+end
 img_ylim = [300, 700];
 
 fpath = fullfile(getPathData(), 'working folder', fpath_, subfolder);
@@ -51,8 +56,11 @@ Idisp = Idisp(img_ylim(1):img_ylim(2), img_xlim(1):img_xlim(2));
 
 
 draw_overlay_bmode(Ibmode,[0, 1e+4],Idisp, 'jet', ulength);
-title(subfolder,'Interpreter','none');
-saveas( gcf(), fullfile(savedir, ['DispOverBmode', subfolder,'_', fpath_, '.png']) );
+%title(subfolder,'Interpreter','none');
+%saveas( gcf(), fullfile(savedir, ['DispOverBmode', subfolder,'_', fpath_, '.png']) );
+%saveas( gcf(), [fullfile(savedir, fname), '.fig'] );
+save_path = fullfile(savedir, ['DispOverBmode', subfolder,'_', fpath_, '.png']);
+exportgraphics(gcf(), save_path, 'ContentType', 'vector');
 
 
 function draw_overlay_bmode(Ibmode, bmode_scale, I1, cmap1, ulength)
@@ -65,7 +73,7 @@ function draw_overlay_bmode(Ibmode, bmode_scale, I1, cmap1, ulength)
     hold on
     plot(ax, [10 10+ulength], [20, 20], 'LineWidth', 5, 'Color', 'w');
     plot(ax, [13, 13], [30 30+ulength],  'LineWidth', 5, 'Color', 'w');
-    text(ax, 20, 45, "1 mm","Color","w");
+    text(ax, 20, 45, "1 mm","Color","w","FontSize", 14);
     hold off
     axis image off;
     colormap(ax, gray);
@@ -78,7 +86,7 @@ function draw_overlay_bmode(Ibmode, bmode_scale, I1, cmap1, ulength)
     colormap(ax1, cmap1);
     cb1 = colorbar(ax1,"southoutside");
     gap = 0;% adjust spacing
-    cb1.Position(2) = ax1.Position(2) - cb1.Position(4) - gap;
+    cb1.Position(2) = ax1.Position(2) - gap;
     cb1.Position(1) = ax1.Position(1);      % left aligned with axes
     cb1.Position(3) = ax1.Position(3);      % same width as axes
     %cb1.Label.Rotation = 0;
@@ -87,6 +95,7 @@ function draw_overlay_bmode(Ibmode, bmode_scale, I1, cmap1, ulength)
     cb1.Label.FontWeight = "bold";
     cb1.Label.String = 'absolute dispalcement (mm)';
     cb1.Color = "black";
+    cb1.FontSize = 14;
     set(ax1, 'Position', get(ax, 'Position'));
     axis image off;
     I1 = I1/max(max(I1));

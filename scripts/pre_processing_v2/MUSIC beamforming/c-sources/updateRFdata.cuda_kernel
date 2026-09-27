@@ -1,0 +1,39 @@
+//
+// updataRFdata
+//
+// updates the RFdata by adding the element contribution
+//
+//	Modifications
+//      01-okt-2014		JM		initial version
+//      02-okt-2104     JM      summing algorithm is now faster, shared memory is used  
+
+__global__ void devUpdateRFdata(double *rfData, double *elemContribution,double *apodValues,int nSamples,int firstElem,int lastElem) {
+
+  // create shared (fast) memory, size is determined by host program
+
+  extern __shared__ double sdata[];
+  
+  int iSample = blockIdx.x;
+  int iElem = threadIdx.x;
+
+  int nElements = lastElem - firstElem + 1;
+  int idx = iSample + (iElem + firstElem) * nSamples;
+
+  // fill only the shared memory with data between the first and last element
+
+  double curValue = 0.0;
+  if (iElem < nElements) curValue = elemContribution[idx] * apodValues[idx];
+  sdata[iElem] = curValue;
+  __syncthreads();
+
+  // and now sum for each element all values
+
+  for (int offset = (blockDim.x/2) ; offset > 0 ; offset >>=1) {
+    if (iElem < offset) sdata[iElem] += sdata[iElem+offset];
+    __syncthreads();
+  }
+
+  // and copy the result
+
+  if (iElem == 0) rfData[iSample] = sdata[0];
+}

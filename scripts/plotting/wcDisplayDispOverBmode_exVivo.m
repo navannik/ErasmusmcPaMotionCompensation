@@ -8,7 +8,8 @@ clear all;
 path3 = '27thMay2024_ChickenHaert_MultyWvl_Dynamic100kHz#1';
 
 fpath_ = path3;
-subfolder = 'data_ref_filt_disp';
+subfolder = 'data_ref_filt_subframe_disp';
+%subfolder = 'data_ref_filt_disp';
 
 img_xlim = [350, 1000];
 img_ylim = [750, 1100];
@@ -50,8 +51,13 @@ Idisp = Idisp(img_ylim(1):img_ylim(2), img_xlim(1):img_xlim(2));
 
 
 draw_overlay_bmode(Ibmode,[0, 1e+4],Idisp, 'jet', ulength);
-title(subfolder,'Interpreter','none');
-saveas( gcf(), fullfile(savedir, ['DispOverBmode', subfolder,'_', fpath_, '.png']) );
+%title(subfolder,'Interpreter','none');
+save_path = fullfile(savedir, ['DispOverBmode', subfolder,'_', fpath_, '.png']);
+saveas( gcf(), save_path );
+%fprintf('Image save in %s',save_path);
+%saveas( gcf(), [fullfile(savedir, fname), '.fig'] );
+exportgraphics(gcf(), save_path, 'ContentType', 'vector');
+
 
 
 function draw_overlay_bmode(Ibmode, bmode_scale, I1, cmap1, ulength)
@@ -64,7 +70,7 @@ function draw_overlay_bmode(Ibmode, bmode_scale, I1, cmap1, ulength)
     hold on
     plot(ax, [10 10+ulength], [20, 20], 'LineWidth', 5, 'Color', 'w');
     plot(ax, [13, 13], [30 30+ulength],  'LineWidth', 5, 'Color', 'w');
-    text(ax, 20, 45, "1 mm","Color","w");
+    text(ax, 20, 45, "1 mm","Color","w","FontSize",14);
     hold off
     axis image off;
     colormap(ax, gray);
@@ -76,13 +82,14 @@ function draw_overlay_bmode(Ibmode, bmode_scale, I1, cmap1, ulength)
     axis image off;
     colormap(ax1, cmap1);
     cb1 = colorbar(ax1,"southoutside");
-    gap = 0;% adjust spacing
-    cb1.Position(2) = ax1.Position(2) - cb1.Position(4) - gap;
+    gap = 0.00;% adjust spacing
+    cb1.Position(2) = ax1.Position(2) - gap;
     cb1.Position(1) = ax1.Position(1);      % left aligned with axes
     cb1.Position(3) = ax1.Position(3);      % same width as axes
     cb1.Label.FontWeight = "bold";
     cb1.Label.String = 'absolute dispalcement (mm)';
     cb1.Color = "black";
+    cb1.FontSize = 14;
     set(ax1, 'Position', get(ax, 'Position'));
     axis image off;
     I1 = I1/max(max(I1));

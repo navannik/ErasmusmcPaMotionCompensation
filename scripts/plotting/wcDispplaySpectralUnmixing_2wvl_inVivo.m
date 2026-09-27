@@ -14,11 +14,11 @@ addpath(genpath("MUSIC beamforming"));
 path1 = '27thMay2024_Rat_MultiDynamic100kHz_4wvl_Challange#4';
 path2 = '27thMay2024_Rat_MultiDynamic100kHz_4wvl_preChallange#4';
 
-fpath_ = path1;
+fpath_ = path2;
 subfolder = 'data_ref_filt_disp'; % for spectrum
 
-%RES = 'RES_UNCOMP_';
-RES = 'RES_COMP_';
+RES = 'RES_UNCOMP_';
+%RES = 'RES_COMP_';
 
 fig_title = sprintf('%s\n%s', fpath_, RES);
 
@@ -32,7 +32,11 @@ load(fullfile(fpath_res, "CHbO2.mat"));
 load(fullfile(fpath_data, "IMGDATA.mat"));
 load(fullfile(fpath_data, "GRID0.mat"));
 
-img_xlim = [100, 900];
+if strcmp(fpath_,path2)
+    img_xlim = [100, 810];
+else
+    img_xlim = [100, 900];
+end
 img_ylim = [300, 700];
 
 
@@ -43,6 +47,10 @@ sO2 = CHbO2./(CHb + CHbO2)*100;
 sO2(sO2<0) = 0;
 sO2( CHbO2<1 & CHb<0.5 ) = 0; 
 Iso2 = sO2;
+
+%tmp code
+imagesc(CHb);
+title(RES);
 
 % Rescale the images
 GRID = GRID0{2};
@@ -71,32 +79,36 @@ ulength = ceil(1e-3/dx);
 
 
 draw_overlay_sO2(ulength,Ibmode,[0, 1e+4], gray, Iso2, [0, 100],jet);
-title(subfolder,'Interpreter','none');
+%title(subfolder,'Interpreter','none');
 fname = sprintf('%s',['SO2_', RES, subfolder,'_', fpath_]);
 fprintf('File saved as %s\n',fname);
-saveas( gcf(), [fullfile(savedir, fname), '.png'] );
+%saveas( gcf(), [fullfile(savedir, fname), '.png'] );
+saveas( gcf(), [fullfile(savedir, fname), '.fig'] );
+exportgraphics(gcf(), [fullfile(savedir, fname), '.png'], 'ContentType', 'vector');
 
 
 draw_overlay_Hb(ulength,Ibmode,[0, 1e+4], gray,...
     Ihb, [0, max(max(Ihb))], winter,...
     Ihbo2, [0, max(max(Ihbo2))], hot)
-title(subfolder,'Interpreter','none');
+%title(subfolder,'Interpreter','none');
 fname = sprintf('%s',['HB_', RES, subfolder,'_', fpath_]);
 fprintf('File saved as %s\n',fname);
-saveas( gcf(), [fullfile(savedir, fname), '.png'] );
+%saveas( gcf(), [fullfile(savedir, fname), '.png'] );
+saveas( gcf(), [fullfile(savedir, fname), '.fig'] );
+exportgraphics(gcf(), [fullfile(savedir, fname), '.png'], 'ContentType', 'vector');
 
 function draw_overlay_sO2(ulength, I1, I1lims, cmap1, I2, I2lims, cmap2)
     % Display the HbO2 only
     hfig = figure();
     hfig.Position = [100 100 800 600]; 
-    set(hfig, "Color", "white")
+    set(hfig, "Color", "white");
     ax1 = axes;
     set(ax1, "Color")
     imagesc(I1, I1lims);
     hold on
     plot(ax1, [10 10+ulength], [20, 20], 'LineWidth', 5, 'Color', 'w');
     plot(ax1, [13, 13], [30 30+ulength],  'LineWidth', 5, 'Color', 'w');
-    text(ax1, 20, 45, "1 mm","Color","w");
+    text(ax1, 20, 45, "1 mm","Color","w","FontSize",14);
     hold off
     axis image off;
     colormap(ax1, cmap1);
@@ -113,12 +125,13 @@ function draw_overlay_sO2(ulength, I1, I1lims, cmap1, I2, I2lims, cmap2)
     colormap(ax2, cmap2);
     cb2 = colorbar(ax2,"southoutside");
     gap = 0;                           % adjust spacing
-    cb2.Position(2) = ax2.Position(2) - cb2.Position(4) - gap;
+    cb2.Position(2) = ax2.Position(2) - gap;
     cb2.Position(1) = ax2.Position(1);      % left aligned with axes
     cb2.Position(3) = ax2.Position(3);      % same width as axes
     cb2.Label.FontWeight = "bold";
     cb2.Label.String = 'SO_2 (%)';
     cb2.Color = "black";
+    cb2.FontSize = 14;
     set(ax2, 'Position', get(ax1, 'Position'));
     axis image off;
     I2 = I2/max(max(I2));
@@ -140,7 +153,7 @@ function [cb1, cb2, cb3] = draw_overlay_Hb(ulength, I1, I1lims, cmap1, I2, I2lim
     hold on
     plot(ax1, [10 10+ulength], [20, 20], 'LineWidth', 5, 'Color', 'w');
     plot(ax1, [13, 13], [30 30+ulength],  'LineWidth', 5, 'Color', 'w');
-    text(ax1, 20, 45, "1 mm","Color","w");
+    text(ax1, 20, 45, "1 mm","Color","w", "FontSize", 14);
     hold off
     axis image off;
     
@@ -149,12 +162,13 @@ function [cb1, cb2, cb3] = draw_overlay_Hb(ulength, I1, I1lims, cmap1, I2, I2lim
     colormap(ax2, cmap2);
     cb2 = colorbar(ax2,"southoutside");
     gap = 0;% adjust spacing
-    cb2.Position(2) = ax2.Position(2) - cb2.Position(4) - gap;
+    cb2.Position(2) = ax2.Position(2) - gap;
     cb2.Position(1) = ax2.Position(1);      % left aligned with axes
     cb2.Position(3) = ax2.Position(3);      % same width as axes
     cb2.Label.FontWeight = "bold";
     cb2.Label.String = 'unmixed Hb concentration (a. u.)';
     cb2.Color = "black";
+    cb2.FontSize = 14;
     set(ax2, 'Position', get(ax1, 'Position'));
     axis image off;
     I2 = I2/max(max(I2));
@@ -176,6 +190,7 @@ function [cb1, cb2, cb3] = draw_overlay_Hb(ulength, I1, I1lims, cmap1, I2, I2lim
     cb3.Label.FontWeight = "bold";
     cb3.Label.String = 'unmixed HbO_2 concentration (a. u.)';
     cb3.Color = "black";
+    cb3.FontSize = 14;
     set(ax3, 'Position', get(ax1, 'Position'));
     axis image off;
     I3 = I3/max(max(I3));

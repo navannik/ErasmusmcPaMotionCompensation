@@ -36,6 +36,8 @@ PADATA3 = PADATA(:,:,3);
 PADATA3(:,1:end-nlat_sub3-1) = 0;
 PADATA_comp = PADATA1+PADATA2+PADATA3;
 
+
+
 imagesc(PADATA_comp, [0, 5e+3]);
 figure();
 imagesc(PADATA(:,:,3), [0, 5e+3]);

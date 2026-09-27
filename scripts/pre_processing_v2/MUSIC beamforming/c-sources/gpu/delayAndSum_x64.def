@@ -1,0 +1,2 @@
+LIBRARY	"delayAndSumGPU.mexw64"
+EXPORTS mexFunction

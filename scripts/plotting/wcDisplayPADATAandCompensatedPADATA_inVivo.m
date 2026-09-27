@@ -6,17 +6,20 @@ close all;
 fpath1 = '27thMay2024_Rat_MultiDynamic100kHz_4wvl_Challange#4';
 fpath2 = '27thMay2024_Rat_MultiDynamic100kHz_4wvl_preChallange#4';
 
-fpath_ = fpath1;
+fpath_ = fpath2;
 
 subfolder = 'data_ref_filt_disp';
-%fpath_dynamic = fullfile('working folder', fpath, 'data_ref_filt_disp');
 fpath_dynamic = fullfile('working folder', fpath_, subfolder);
 savedir = fullfile(getPathData(), 'working folder', fpath_, 'figures');
 
-img_xlim = [100, 900];
+
+if strcmp(fpath_,fpath2)
+    img_xlim = [100, 810];
+else
+    img_xlim = [100, 900];
+end
 img_ylim = [300, 700];
 
-paths = [fpath_dynamic];
 load( fullfile(getPathData(), fpath_dynamic, 'IMGDATA.mat') );
 load( fullfile(getPathData(), fpath_dynamic, 'IMGINFO.mat') );
 load( fullfile(getPathData(), fpath_dynamic, 'GRID0.mat') );
@@ -81,16 +84,20 @@ lims_pa_950 = [0, max(max(Ipa_950_disp))];
 % saveas(gcf(), [save_dir, 'PA_disp_', fpath, '.png']);
 
 draw_overlay(Ipa_680,lims_pa_680,bluemap,Ipa_950_disp,lims_pa_950,redmap,ulength);
-title('Satatic');
+%title('Satatic');
 fname = sprintf('%s',['PA_DISP_', subfolder,'_', fpath_]);
 fprintf('File saved as %s\n',fname);
-saveas( gcf(), [fullfile(savedir, fname), '.png'] );
+%saveas( gcf(), [fullfile(savedir, fname), '.png'] );
+saveas( gcf(), [fullfile(savedir, fname), '.fig'] );
+exportgraphics(gcf(), [fullfile(savedir, fname), '.png'], 'ContentType', 'vector');
 
 draw_overlay(Ipa_680,lims_pa_680,bluemap,Ipa_950_comp,lims_pa_950,redmap,ulength);
-title(working_folder,'Interpreter','none');
+%title(subfolder,'Interpreter','none');
 fname = sprintf('%s',['PA_DISP_COMP_', subfolder,'_', fpath_]);
 fprintf('File saved as %s\n',fname);
-saveas( gcf(), [fullfile(savedir, fname), '.png'] );
+%saveas( gcf(), [fullfile(savedir, fname), '.png'] );
+saveas( gcf(), [fullfile(savedir, fname), '.fig'] );
+exportgraphics(gcf(), [fullfile(savedir, fname), '.png'], 'ContentType', 'vector');
 
 
 function draw_overlay(I1, I1lims, cmap1, I2, I2lims, cmap2, ulength)
@@ -98,23 +105,25 @@ function draw_overlay(I1, I1lims, cmap1, I2, I2lims, cmap2, ulength)
     hfig = figure();
     hfig.Position = [100 100 800 600]; 
     set(hfig, "Color", "white")
+
     ax1 = axes;
     imagesc(I1, I1lims);
     hold on
     plot(ax1, [10 10+ulength], [20, 20], 'LineWidth', 5, 'Color', 'w');
     plot(ax1, [13, 13], [30 30+ulength],  'LineWidth', 5, 'Color', 'w');
-    text(ax1, 20, 45, "1 mm","Color","w");
+    text(ax1, 20, 45, "1 mm","Color","w", "FontSize", 14);
     hold off
     axis image off;
     colormap(ax1, cmap1);
     cb1 = colorbar(ax1,"southoutside");
     gap = 0;
-    cb1.Position(2) = ax1.Position(2) - cb1.Position(4) - gap;
+    cb1.Position(2) = ax1.Position(2) - gap;
     cb1.Position(1) = ax1.Position(1);      % left aligned with axes
     cb1.Position(3) = ax1.Position(3);      % same width as axes
     cb1.Label.FontWeight = "bold";
     cb1.Label.String = 'signal intensity at 680 nm (a. u.)';
     cb1.Color = "black";
+    cb1.FontSize = 14;
 
     ax2 = axes;
     h = imagesc(I2, I2lims);
@@ -126,6 +135,8 @@ function draw_overlay(I1, I1lims, cmap1, I2, I2lims, cmap2, ulength)
     cb2.Label.FontWeight = "bold";
     cb2.Label.String = 'signal intensity at 950 nm (a. u.)';
     cb2.Color = "black";
+    cb2.FontSize = 14;
+
     set(ax2, 'Position', get(ax1, 'Position'));
     axis image off;
     I2 = I2/max(max(I2));
@@ -162,6 +173,7 @@ function draw_overlay_bmode(Ibmode, bmode_scale, I1, cmap1, I2, cmap2, ulength)
     axis image off;
     I1 = I1/max(max(I1));
     set(h, 'AlphaData', double(I1));
+    cb1.FontSize = 14;
 
     
     ax2 = axes;
@@ -174,6 +186,7 @@ function draw_overlay_bmode(Ibmode, bmode_scale, I1, cmap1, I2, cmap2, ulength)
     cb2.Label.Color = [1, 1, 1];
     %cb2.Label.FontWeight = "bold";
     %cb2.Label.String = 'HbO2 (a.u.)';
+    cb2.FontSize = 14;
     set(ax2, 'Position', get(ax1, 'Position'));
     axis image off;
     I2 = I2/max(max(I2));

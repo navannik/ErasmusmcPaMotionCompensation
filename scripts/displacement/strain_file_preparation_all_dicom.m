@@ -25,6 +25,7 @@ fpath = fullfile(getPathData(), 'working folder', fpath, 'data_ref_filt_subframe
 
 load(fullfile(fpath, "IMGDATA.mat"));
 load(fullfile(fpath, "GRID0.mat"));
+load(fullfile(fpath, "ROI0.mat"));
 if EndFrame == -1
     EndFrame = size(IMGDATA, 3);
 end

@@ -7,10 +7,10 @@ fpath = '27thMay2024_ChickenHaert_MultyWvl_Dynamic100kHz#1';
 fpath_spectrum = '27thMay2024_ChickenHeart_Spectrum';
 
 subfolder = 'data_ref_filt_disp_subframe_uncomp';
-%working_folder = 'data_ref_filt_disp_subframe_comp';
+%subfolder = 'data_ref_filt_disp_subframe_comp';
 fpath_dynamic = fullfile('working folder', fpath, subfolder);
 fpath_static = fullfile('working folder', fpath_spectrum, 'data_ref_similarity');
-savedir = fullfile(getPathData(), 'working folder', fpath_, 'figures');
+savedir = fullfile(getPathData(), 'working folder', fpath, 'figures');
 
 img_xlim = [350, 1000];
 img_ylim = [750, 1100];
@@ -42,7 +42,7 @@ Ipa_680_static0 = PADATA_680_static.*ROI;
 Ipa_950_static0 = PADATA_950_static.*ROI;
 Ipa_950_disp0 = PADATA_950_disp.*ROI;
 PADATA_950_comp0 = DoCompensation(PADATA_950_disp, ROI, X, Y);
-Ipa_950_comp0 = PADATA_950_comp.*ROI;
+Ipa_950_comp0 = PADATA_950_comp0.*ROI;
 
 % Rescale the images
 GRID = GRID0{2};
@@ -111,8 +111,8 @@ lims_pa_950 = [0, max(max(Ipa_950_static))];
 % saveas(gcf(), [savedir, 'PA_static_magn_', fpath, '.png']);
 
 draw_overlay(Ipa_680_static_magn,lims_pa_680,bluemap,Ipa_950_comp_magn,lims_pa_950,redmap,ulength);
-title(working_folder,'Interpreter','none');
-fname = sprintf('%s',['PA_DISP_', subfolder,'_', fpath_]);
+%title(subfolder,'Interpreter','none');
+fname = sprintf('%s',['PA_DISP_MAGN_', subfolder,'_', fpath]);
 fprintf('File saved as %s\n',fname);
 saveas( gcf(), [fullfile(savedir, fname), '.png'] );
 

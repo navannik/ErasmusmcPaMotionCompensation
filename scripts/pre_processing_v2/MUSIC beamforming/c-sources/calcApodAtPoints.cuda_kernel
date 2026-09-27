@@ -1,0 +1,80 @@
+//
+// calcApodAtPoints
+//
+//		determines the apodizationValue at (a) certain coordinate(s) given information about the size
+//    and shape of the apodization function
+//
+//		inputs
+//			- xCoor									: x-coordinate fo the point(s) to calculate teh apdo value for
+//      - nrCoor								: number of coordinates
+//			- apodizatioNSize       : size of the apodization function
+//			- apodizationStartCoor	: coordinate of left-most point of the apodization function
+//			- apodFunction          : shape of the apodization function
+//															:    1 = rectwin, 2 = hanning, 3 = hamming, other = hanning^2
+//			- apodPercentage				: percentual part of original full-shaped hamming or hanning window to be
+//															: used for the apodization
+//			- apodRange							: additional limit which causes all values at a certain distance from the
+//															: apodization function center to be overwritten by zeroes
+//		output
+//			apodValues							: values of the apodization function at coordinates, memory must be allocated
+//															: by the calling program
+//
+//	Modifications
+//			26-sep-2014		JM		initial version
+
+#define PI	3.141592653589793
+#define EPS	2.220446049250313e-16
+
+__global__ void devCalcApodAtPoints(double *aPodValues,double *Xcoor,double *apodizationSize,double *apodizationStartCoor,int apodFunction,double apodPercentage,double *apodRange,
+																		int nSamples,int firstElem, int lastElem) {
+
+
+	int iSample = blockIdx.x;
+	int iElem = threadIdx.x;
+	
+	if ((iSample < nSamples) && (iElem >= firstElem) && (iElem <= lastElem)) {
+
+		int idx = iSample+iElem*nSamples;
+
+		double curApodValue = 0.0;
+    double curApodizationSize = apodizationSize[iSample];
+    double curApodizationStartCoor = apodizationStartCoor[iSample];
+    double curApodRange = apodRange[iSample];
+		double curXcoor = Xcoor[iElem];
+
+    double apodWinLength = curApodizationSize / (apodPercentage/100);
+    double x = curXcoor - curApodizationStartCoor + 0.5*(apodWinLength-curApodizationSize);		// distance with respect to left side of full apodization window
+
+		// depending on window chosen
+
+		switch (apodFunction) {
+	
+			case 1:																																			// rectangle window
+				curApodValue = 1.0;
+				break;
+
+			case 2:																																			// Hanning window
+				curApodValue = 0.5 - 0.5*cos(2*PI*x/apodWinLength);
+				break;
+
+			case 3:																																			// Hamming window
+				curApodValue = 0.54 - 0.46*cos(2*PI*x/apodWinLength);
+				break;
+					
+			default:																																		//	Hanning ^2 is the default used
+				curApodValue = (0.5 * (1-cos(2*PI*x/apodWinLength))) * (0.5 * (1-cos(2*PI*x/apodWinLength)));
+				break;
+		}
+
+		// distance toc enter of apodization function, Center aorund apodfunction center
+		// set apodValues for points at a distance from the center of the apodization function that is larger than the value 
+		// specified by apodRnage to zero
+
+		double xCenter = 0.5*apodWinLength-x;
+        if ((abs(xCenter)-curApodRange) > (2.0*EPS)) curApodValue = 0.0;
+
+		// and store result
+
+		aPodValues[idx] = curApodValue;
+	}
+}

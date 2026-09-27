@@ -12,7 +12,7 @@ path3 = '27thMay2024_ChickenHaert_MultyWvl_Dynamic100kHz#1';
 path4 = '27thMay2024_ChickenHeart_Spectrum';
 path5 = '27thMay2024_ChickenHeart_MultiWvl_Static#1';
 
-fpath = path3;
+fpath = path2;
 fpath = fullfile(getPathData(), 'working folder', fpath, 'data_ref_filt_subframe_disp');
 name = [];
 
@@ -37,7 +37,6 @@ end
 
 % We calculate the displacments between the neigbouring frames
 i = 0;
-tic
 while(true)
 
     i = i+1;
@@ -47,8 +46,10 @@ while(true)
 
     if ~isfile(postFile); break; end
     RES = [];
-    save(resFile,"RES");
+    % save(resFile,"RES");
+    tic
     strainMusic_01(preFile,postFile,paramFile,roiFile,gridFile,resFile);
+    toc
 
 end
 

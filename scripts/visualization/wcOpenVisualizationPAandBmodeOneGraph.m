@@ -13,11 +13,11 @@ path5 = '27thMay2024_ChickenHeart_MultiWvl_Static#1';
 fpath = path2;
 
 %fpath = fullfile('working folder', fpath, 'data_ref');
-%fpath = fullfile('working folder', fpath, 'data_full');
+fpath = fullfile('working folder', fpath, 'data_full');
 %fpath = fullfile('working folder', fpath, 'data_ref');
 %fpath = fullfile('working folder', fpath, 'data_ref_filt_disp_subframe_uncomp');
 %fpath = fullfile('working folder', fpath, 'data_ref_filt_similarity');
-fpath = fullfile('working folder', fpath, 'data_ref_filt_subframe_disp');
+%fpath = fullfile('working folder', fpath, 'data_ref_filt_subframe_disp');
 
 BMODE = 1;
 PAC = 2;
@@ -40,7 +40,7 @@ switch option
         VisualisationPAandBmodeOneGraph(PADATA, PAINFO,...
             IMGDATA, IMGINFO, GRID0);
     case PACC
-        load( fullfile(getPathData(), fpath, 'PADATAC_clean_shift.mat') );
+        load( fullfile(getPathData(), fpath, 'PADATAC_clean.mat') );
         load( fullfile(getPathData(), fpath, 'PAINFO_clean.mat') );
         load( fullfile(getPathData(), fpath, 'IMGDATA.mat') );
         load( fullfile(getPathData(), fpath, 'IMGINFO.mat') );

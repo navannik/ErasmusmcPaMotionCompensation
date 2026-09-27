@@ -1,0 +1,38 @@
+//
+// calcPathLengthAll
+//
+//		this routine calculates the total pathlength (transmit and receive) in samples and checks they are out of range
+//    routine worsk for all elements and all samples
+
+__global__ void devCalcPathLength(double *pathLength,double *outOfRange,
+																		const double *x,const double *y,const double *xElem, const double *yElem,const double *delayCorrection,
+																		double tAngle,double c,double pathToSamplesFactor,int nrRow,int nSamples,int firstElem, int lastElem) {
+
+	int iSample = blockIdx.x;
+	int iElem = threadIdx.x;
+
+	if ((iSample < nSamples) && (iElem >= firstElem) && (iElem <= lastElem)) {
+
+		int idx = iElem*nSamples + iSample;
+
+		double curX = x[iSample];
+		double curY = y[iSample];
+
+		double curXelem = xElem[iElem];
+		double curYelem = yElem[iElem];
+		double curDelay = delayCorrection[iElem];
+
+		// calculate the tranmit and receiving pathlength
+ 
+		double tPathLength = sin(tAngle)*curX-cos(tAngle)*curY;
+		double rPathLength = sqrt((curX-curXelem)*(curX-curXelem) + (curY-curYelem)*(curY-curYelem));
+		double curPathLengthInSamples = (tPathLength+rPathLength-curDelay*c) * pathToSamplesFactor + 1;
+
+		// and check it's out of range
+
+		// and store in result
+
+		pathLength[idx] = curPathLengthInSamples;
+		outOfRange[idx] = (curPathLengthInSamples > nrRow) || (curPathLengthInSamples < 1);
+	}
+}

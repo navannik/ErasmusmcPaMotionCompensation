@@ -1,0 +1,2 @@
+LIBRARY	"delayAndSumCPU.mexw64"
+EXPORTS mexFunction

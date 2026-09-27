@@ -1,18 +1,18 @@
 % display the data all in one
 
-%clear all;
+clear all;
 close all;
 
 fpath = '27thMay2024_ChickenHaert_MultyWvl_Dynamic100kHz#1';
 fpath_spectrum = '27thMay2024_ChickenHeart_Spectrum';
 
-working_folder = 'data_ref_filt_disp_subframe_uncomp';
-%working_folder = 'data_ref_filt_disp_subframe_comp';
-%working_folder = 'data_ref_filt_disp';
-%fpath_dynamic = fullfile('working folder', fpath, 'data_ref_filt_disp');
-fpath_dynamic = fullfile('working folder', fpath, working_folder);
+subfolder = 'data_ref_filt_disp_subframe_uncomp';
+subfolder = 'data_ref_filt_disp_subframe_comp';
+subfolder = 'data_ref_filt_disp';
+
+fpath_dynamic = fullfile('working folder', fpath, subfolder);
 fpath_static = fullfile('working folder', fpath_spectrum, 'data_ref_similarity');
-savedir = fullfile(getPathData(), 'working folder', fpath_, 'figures');
+savedir = fullfile(getPathData(), 'working folder', fpath, 'figures');
 
 img_xlim = [350, 1000];
 img_ylim = [750, 1100];
@@ -82,22 +82,28 @@ lims_pa_950 = [0, max(max(Ipa_950_static))];
 % saveas(gcf(), [save_dir, 'PA_disp_', fpath, '.png']);
 
 draw_overlay(Ipa_680_static,lims_pa_680,bluemap,Ipa_950_disp,lims_pa_950,redmap,ulength);
-title(working_folder,'Interpreter','none');
-fname = sprintf('%s',['PA_DISP_', subfolder,'_', fpath_]);
+%title(subfolder,'Interpreter','none');
+fname = sprintf('%s',['PA_DISP_', subfolder,'_', fpath]);
 fprintf('File saved as %s\n',fname);
-saveas( gcf(), [fullfile(savedir, fname), '.png'] );
+%saveas( gcf(), [fullfile(savedir, fname), '.png'] );
+saveas( gcf(), [fullfile(savedir, fname), '.fig'] );
+exportgraphics(gcf(), [fullfile(savedir, fname), '.png'], 'ContentType', 'vector');
 
 draw_overlay(Ipa_680_static,lims_pa_680,bluemap,Ipa_950_static,lims_pa_950,redmap,ulength);
-title('Satatic');
-fname = sprintf('%s',['PA_STATIC_', subfolder,'_', fpath_]);
+%title('Satatic');
+fname = sprintf('%s',['PA_STATIC_', subfolder,'_', fpath]);
 fprintf('File saved as %s\n',fname);
-saveas( gcf(), [fullfile(savedir, fname), '.png'] );
+%saveas( gcf(), [fullfile(savedir, fname), '.png'] );
+saveas( gcf(), [fullfile(savedir, fname), '.fig'] );
+exportgraphics(gcf(), [fullfile(savedir, fname), '.png'], 'ContentType', 'vector');
 
 draw_overlay(Ipa_680_static,lims_pa_680,bluemap,Ipa_950_comp,lims_pa_950,redmap,ulength);
-title(working_folder,'Interpreter','none');
-fname = sprintf('%s',['PA_DISP_COMP_', subfolder,'_', fpath_]);
+%title(subfolder,'Interpreter','none');
+fname = sprintf('%s',['PA_DISP_COMP_', subfolder,'_', fpath]);
 fprintf('File saved as %s\n',fname);
-saveas( gcf(), [fullfile(savedir, fname), '.png'] );
+%saveas( gcf(), [fullfile(savedir, fname), '.png'] );
+saveas( gcf(), [fullfile(savedir, fname), '.fig'] );
+exportgraphics(gcf(), [fullfile(savedir, fname), '.png'], 'ContentType', 'vector');
 
 
 
@@ -112,18 +118,23 @@ function draw_overlay(I1, I1lims, cmap1, I2, I2lims, cmap2, ulength)
     hold on
     plot(ax1, [10 10+ulength], [20, 20], 'LineWidth', 5, 'Color', 'w');
     plot(ax1, [13, 13], [30 30+ulength],  'LineWidth', 5, 'Color', 'w');
-    text(ax1, 20, 45, "1 mm","Color","w");
+    text(ax1, 20, 45, "1 mm","Color","w","FontSize",14);
     hold off
     axis image off;
     colormap(ax1, cmap1);
     cb1 = colorbar(ax1,"southoutside");
     gap = 0;% adjust spacing
-    cb1.Position(2) = ax1.Position(2) - cb1.Position(4) - gap;
+    cb1.Position(2) = ax1.Position(2) - gap;
     cb1.Position(1) = ax1.Position(1);      % left aligned with axes
     cb1.Position(3) = ax1.Position(3);      % same width as axes
     cb1.Label.FontWeight = "bold";
     cb1.Label.String = 'signal intensity at 680 nm (a. u.)';
     cb1.Color = "black";
+    cb1.FontSize = 14;
+
+    ax1.Box = 'off';
+    axis tight;
+
 
     ax2 = axes;
     h = imagesc(I2, I2lims);
@@ -135,10 +146,13 @@ function draw_overlay(I1, I1lims, cmap1, I2, I2lims, cmap2, ulength)
     cb2.Label.FontWeight = "bold";
     cb2.Label.String = 'signal intensity at 950 nm (a. u.)';
     cb2.Color = "black";
+    cb2.FontSize = 14;
     set(ax2, 'Position', get(ax1, 'Position'));
     axis image off;
     I2 = I2/max(max(I2));
     set(h, 'AlphaData', double(I2));
+    ax2.Box = 'off';
+    axis tight;
     
 end
 

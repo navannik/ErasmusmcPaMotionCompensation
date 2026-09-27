@@ -10,9 +10,9 @@ path3 = '27thMay2024_ChickenHaert_MultyWvl_Dynamic100kHz#1';
 path4 = '27thMay2024_ChickenHeart_Spectrum';
 path5 = '27thMay2024_ChickenHeart_MultiWvl_Static#1';
 
-fpath = path3;
+fpath = path2;
 
-fpath = fullfile('working folder', fpath, 'data_ref');
+fpath = fullfile('working folder', fpath, 'data_full');
 %fpath = fullfile('working folder', fpath, 'data_ref_filt_disp');
 %fpath = fullfile('working folder', fpath, 'data_ref');
 
@@ -20,7 +20,7 @@ BMODE = 1;
 PAC = 2;
 PACC = 3;
 
-option = 3;
+option = 2;
 
 switch option
     case BMODE
