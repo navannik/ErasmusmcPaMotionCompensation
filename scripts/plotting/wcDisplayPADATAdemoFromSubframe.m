@@ -28,12 +28,13 @@ load( fullfile(getPathData(), fpath_dynamic,'dispfiles', 'ROI0.mat') );
 load( fullfile(getPathData(), fpath_dynamic,'dispfiles', 'X.mat') );
 load( fullfile(getPathData(), fpath_dynamic,'dispfiles', 'Y.mat') );
 
-PADATA_950_disp = PADATA(:,:,3);
+coef = 20.8/33;
+PADATA_950_disp = coef*PADATA(:,:,3);
 ROI = double(ROI{1});
 
 load( fullfile(getPathData(), fpath_static, 'IMGDATA.mat') );
 load( fullfile(getPathData(), fpath_static,  "PADATAC_clean_shift.mat") );
-PADATA_950_static = PADATA(:,:,3);
+PADATA_950_static = coef*PADATA(:,:,3);
 PADATA_680_static = PADATA(:,:,1);
 
 Ibmode = IMGDATA(:,:,1);

@@ -17,10 +17,12 @@ path2 = '27thMay2024_Rat_MultiDynamic100kHz_4wvl_preChallange#4';
 path3 = '27thMay2024_ChickenHaert_MultyWvl_Dynamic100kHz#1';
 path4 = '27thMay2024_ChickenHeart_Spectrum';
 
-fpath_ = path1;
+fpath_ = path3;
 
-fpath = fullfile(getPathData(), 'working folder', fpath_, 'data_ref_filt_disp');
-fpath_save = fullfile(getPathData(), 'working folder', fpath_, 'data_res_comp');
+subfolder_name = 'data_ref_filt_disp';
+
+fpath = fullfile(getPathData(), 'working folder', fpath_, subfolder_name);
+fpath_save = fullfile(getPathData(), 'working folder', fpath_, ['RES_COMP_' subfolder_name]);
 
 
 load(fullfile(fpath, "PADATAC_clean_shift.mat"));
@@ -44,6 +46,12 @@ else
     PADATA_950 = PADATA(:, :, 3);
     nfr_950 = PAINFO.index(3);
 end
+
+callib_coef = 1;
+callib_coef = 20.8/33;
+PADATA_950 = PADATA_950*callib_coef;
+
+
 
 nfr_680 = PAINFO.index(1);
 

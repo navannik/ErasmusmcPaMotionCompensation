@@ -14,7 +14,7 @@ load( fullfile(getPathData(), path, 'RAW.mat') );
 load( fullfile(getPathData(), path, 'RAWINFO.mat') );
 
 y1 = 0;
-y2 = -15e-3;
+y2 = -10e-3;
 
 index_pa = RAWINFO.index_pa;
 RAWPA = RAW(:,:,index_pa);
@@ -24,7 +24,7 @@ clear("RAW");
 % Here we are reading the variables need for beamforming
 nAngles = 1;
 nElements         = Trans.numelements;    % number of RF lines to generate
-nLines            = 10*nElements;    % number of physical transducer elements
+nLines            = 1*nElements;    % number of physical transducer elements
 
 c                 = Resource.Parameters.speedOfSound;   % Speed of sound [m/s]
 wvl = c*Resource.Parameters.speedCorrectionFactor/Trans.frequency/1e+6; % wavelength [m]
@@ -62,7 +62,7 @@ nSamples = length(ylin);
 % Do the beamforming
 nFrames = size(RAWPA,3);
 fprintf("The beamforming for PA data is working.\n");
-save_dir = fullfile(getPathData(), path, 'PADATA');
+save_dir = fullfile(getPathData(), path, 'PADATA_low_res');
 prepareFolder(save_dir);
 parfor i = 1:nFrames
     fprintf('Beamforming     \b\b\b\b%d out of %d', i, nFrames);
@@ -74,10 +74,16 @@ parfor i = 1:nFrames
     % post process
     RF = flipud(reshape(rfDataVec,[nSamples nLines]));
     PADATA = envelopDetection2d(RF);
-    save_name = sprintf("PA_%d.mat", RAWINFO.index_pa(i));
+    save_name = sprintf("PA_%05d.mat", RAWINFO.index_pa(i));
     s = struct("PADATA", PADATA );
     save( fullfile(save_dir, save_name), "-fromstruct", s );
 end
+
+GRID0{2}.x = x;
+GRID0{2}.z = y;
+GRID0{2}.size = [nSamples, nLines];
+save( fullfile(save_dir, "GRID0.mat"), "GRID0" );
+
 
 function prepareFolder(folderName)
     if exist(folderName, 'dir')

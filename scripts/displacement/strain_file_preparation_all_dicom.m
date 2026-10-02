@@ -64,7 +64,7 @@ PARAM{1}.ccf_blockmatch(1).additional.max_disp = [20 50]; %[220 1];%for 2D [ax l
 
 PARAM{1}.ccf_method(1).func = @normXcorrPiotr;
 % PARAM{1}.ccf_method(1).additional.ncores = 11;
-PARAM{1}.ccf_method(1).additional.ncores = 48; % For Verasonics V2 of ErasmusMC
+PARAM{1}.ccf_method(1).additional.ncores = 23; % For Verasonics V2 of ErasmusMC
 
 % a standard a parabolicFit function is used for peak interpolation in both 
 % iterations.
@@ -92,12 +92,12 @@ PARAM{1}.ccf_peakinterp(1).additional = [];
 PARAM{1}.axfilter(1).func = @rigidMedianFilter;
 %PARAM{1}.axfilter(1).func = [];
 PARAM{1}.axfilter(1).additional.kernel = [1e-04 1e-04];%for 2D
-PARAM{1}.axfilter(1).additional.ncores = 48;%23;
+PARAM{1}.axfilter(1).additional.ncores = 23;%23;
 
 PARAM{1}.latfilter(1).func = @rigidMedianFilter;
 %PARAM{1}.latfilter(1).func = [];
 PARAM{1}.latfilter(1).additional.kernel = [1e-04 1e-04];%for 2D
-PARAM{1}.latfilter(1).additional.ncores = 48;%23;
+PARAM{1}.latfilter(1).additional.ncores = 23;%23;
 
 PARAM{1}.elefilter(1).func = [];
     

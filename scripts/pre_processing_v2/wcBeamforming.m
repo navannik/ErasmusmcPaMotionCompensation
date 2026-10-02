@@ -14,7 +14,7 @@ load( fullfile(getPathData(), path, 'RAW.mat') );
 load( fullfile(getPathData(), path, 'RAWINFO.mat') );
 
 y1 = 0;
-y2 = -15e-3;
+y2 = -10e-3;
 
 index_bmode2 = RAWINFO.index_bmode2;
 RAWUS = RAW(:,:,index_bmode2);
@@ -75,7 +75,7 @@ parfor i = 1:nFrames
     RF = flipud(reshape(rfDataVec,[nSamples nLines]));
     ENV = envelopDetection2d(RF);
     USDATA = logCompression2d(ENV, 3, true);
-    save_name = sprintf("US_%d.mat", RAWINFO.index_bmode2(i));
+    save_name = sprintf("US_%05d.mat", RAWINFO.index_bmode2(i));
     s = struct("USDATA", USDATA );
     save( fullfile(save_dir, save_name), "-fromstruct", s );
 end

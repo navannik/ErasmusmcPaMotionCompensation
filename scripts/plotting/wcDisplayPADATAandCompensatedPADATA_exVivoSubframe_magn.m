@@ -34,7 +34,7 @@ ROI = double(ROI{1});
 
 load( fullfile(getPathData(), fpath_static, 'IMGDATA.mat') );
 load( fullfile(getPathData(), fpath_static,  "PADATAC_clean_shift.mat") );
-PADATA_950_static = PADATA(:,:,3);
+PADATA_950_static = coef*PADATA(:,:,3);
 PADATA_680_static = PADATA(:,:,1);
 
 Ibmode = IMGDATA(:,:,1);

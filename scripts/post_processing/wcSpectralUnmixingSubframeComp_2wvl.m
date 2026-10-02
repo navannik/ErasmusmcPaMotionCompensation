@@ -17,7 +17,7 @@ path2 = '27thMay2024_Rat_MultiDynamic100kHz_4wvl_preChallange#4';
 path3 = '27thMay2024_ChickenHaert_MultyWvl_Dynamic100kHz#1';
 path4 = '27thMay2024_ChickenHeart_Spectrum';
 
-fpath_ = path2;
+fpath_ = path1;
 %subfolder_name = 'data_ref_filt_disp_subframe_comp';
 %subfolder_name = 'data_ref_filt_disp_subframe_uncomp';
 subfolder_name = 'data_ref_filt_disp';
@@ -50,6 +50,9 @@ else
 end
 nfr_950 = nfr_950;
 
+coef = 20.8/33;
+PADATA_950 = PADATA_950*coef;
+
 % Calculate the compensated PADATA for each wavelength
 PADATA_950_comp = PADATA_950;
 
@@ -67,11 +70,11 @@ x_950 = X_950(:);
 Y_950 = Y_mask(:,:,nfr_950);
 y_950 = Y_950(:);
 
-for i = 1:length(x_950)
-    if y_950(i) ~=0 && x_950(i) ~=0
-        PADATA_950_comp(y0(i), x0(i)) = PADATA_950(y_950(i), x_950(i));
-    end
-end
+%for i = 1:length(x_950)
+%    if y_950(i) ~=0 && x_950(i) ~=0
+%        PADATA_950_comp(y0(i), x0(i)) = PADATA_950(y_950(i), x_950(i));
+%    end
+%end
 
 % We copensate for fluence here
 I = PADATA_950_comp;

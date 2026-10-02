@@ -35,6 +35,8 @@ if strcmp(fpath_, fpath1)
 else
     PADATA_950_disp = PADATA(:,:,3);
 end
+coef = 20.8/33;
+PADATA_950_disp = coef*PADATA_950_disp;
 
 ROI = double(ROI{1});
 

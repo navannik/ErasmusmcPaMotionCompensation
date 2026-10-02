@@ -17,7 +17,7 @@ path2 = '27thMay2024_Rat_MultiDynamic100kHz_4wvl_preChallange#4';
 path3 = '27thMay2024_ChickenHaert_MultyWvl_Dynamic100kHz#1';
 path4 = '27thMay2024_ChickenHeart_Spectrum';
 
-fpath_ = path2;
+fpath_ = path3;
 subfolder_name = 'data_ref_filt_disp';
 %subfolder_name = 'data_ref_similarity'; % for spectrum
 
@@ -31,7 +31,14 @@ load(fullfile(fpath, "IMGDATA.mat"));
 load(fullfile(fpath, "IMGINFO.mat"));
 load(fullfile(fpath, "GRID0.mat"));
 
-load(fullfile(fpath,"dispfiles", "ROI0.mat"));
+if strcmp(fpath_, path4)
+    load(fullfile(fpath, "ROI0.mat"));
+else
+    load(fullfile(fpath,"dispfiles", "ROI0.mat"));
+end
+
+callib_coef = 1;
+callib_coef = 20.8/33;
 
 
 PADATA_680 = PADATA(:, :, 1);
@@ -47,7 +54,7 @@ end
 %PADATA_950 = PADATA(:, :, 2);
 
 pa_680 = PADATA_680(:);
-pa_950 = PADATA_950(:);
+pa_950 = PADATA_950(:)*callib_coef;
 
 Hb = readtable("Hb_ec.txt");
 Hb_680 = Hb.ec(Hb.wvl == 680);

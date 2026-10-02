@@ -9,11 +9,12 @@ path3 = '27thMay2024_ChickenHaert_MultyWvl_Dynamic100kHz#1';
 path4 = '27thMay2024_ChickenHeart_Spectrum';
 path5 = '27thMay2024_ChickenHeart_MultiWvl_Static#1';
 
+path6 = fullfile(path2, "PADATA_low_res");
 
 
-path = path1;
-%path = fullfile('working folder', path, 'data_full');
-path = fullfile('working folder', path, 'data_full_extra_pa_frame');
+path = fullfile('working folder', path6);
+%path = fullfile('working folder', path2, 'data_full');
+%path = fullfile('working folder', path, 'data_full_extra_pa_frame');
 
 fullPath = fullfile(getPathData(), path);
 JitterCompensation(fullPath);

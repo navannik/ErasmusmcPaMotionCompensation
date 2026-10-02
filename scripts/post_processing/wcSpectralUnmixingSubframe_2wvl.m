@@ -17,7 +17,7 @@ path2 = '27thMay2024_Rat_MultiDynamic100kHz_4wvl_preChallange#4';
 path3 = '27thMay2024_ChickenHaert_MultyWvl_Dynamic100kHz#1';
 path4 = '27thMay2024_ChickenHeart_Spectrum';
 
-fpath_ = path2;
+fpath_ = path3;
 subfolder_name = 'data_ref_filt_disp';
 
 fpath = fullfile(getPathData(), 'working folder', fpath_, subfolder_name);
@@ -25,7 +25,7 @@ fpath_save = fullfile(getPathData(), 'working folder', fpath_, ['RES_UNCOMP_' su
 
 load(fullfile(fpath, "PADATAC_clean_shift.mat"));
 load(fullfile(fpath, "PAINFO_clean.mat"));
-load(fullf2ile(fpath, "IMGDATA.mat"));
+load(fullfile(fpath, "IMGDATA.mat"));
 load(fullfile(fpath, "IMGINFO.mat"));
 load(fullfile(fpath, "GRID0.mat"));
 
@@ -45,7 +45,8 @@ else
     PADATA_950 = PADATA(:, :, 3);
     nfr_950 = PAINFO.index(3);
 end
-
+coef = 20.8/33;
+PADATA_950 = PADATA_950*coef;
 
 % Calculate the compensated PADATA for each wavelength
 PADATA_950_comp = PADATA_950;
@@ -64,11 +65,11 @@ x_950 = X_950(:);
 Y_950 = Y_mask(:,:,nfr_950);
 y_950 = Y_950(:);
 
-for i = 1:length(x_950)
-    if y_950(i) ~=0 && x_950(i) ~=0
-        PADATA_950_comp(y0(i), x0(i)) = PADATA_950(y_950(i), x_950(i));
-    end
-end
+%for i = 1:length(x_950)
+%    if y_950(i) ~=0 && x_950(i) ~=0
+%        PADATA_950_comp(y0(i), x0(i)) = PADATA_950(y_950(i), x_950(i));
+%    end
+%end
 
 % We copensate for fluence here
 I = PADATA_950_comp;

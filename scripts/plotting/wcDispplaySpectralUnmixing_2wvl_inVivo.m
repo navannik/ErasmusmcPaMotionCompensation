@@ -17,8 +17,8 @@ path2 = '27thMay2024_Rat_MultiDynamic100kHz_4wvl_preChallange#4';
 fpath_ = path2;
 subfolder = 'data_ref_filt_disp'; % for spectrum
 
-RES = 'RES_UNCOMP_';
-%RES = 'RES_COMP_';
+%RES = 'RES_UNCOMP_';
+RES = 'RES_COMP_';
 
 fig_title = sprintf('%s\n%s', fpath_, RES);
 
